@@ -792,85 +792,6 @@
             box-shadow: var(--shadow-light);
         }
 
-        /* 推荐学习资源 */
-        .resource-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: var(--shadow-light);
-            transition: all 0.3s ease;
-            border: 1px solid var(--border-color);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .resource-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-medium);
-        }
-
-        .resource-header {
-            color: white;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        .resource-header h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .resource-content {
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .resource-description {
-            color: var(--text-light);
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
-        }
-
-        .resource-tags {
-            margin-bottom: 1.5rem;
-        }
-
-        .resource-tag {
-            display: inline-block;
-            margin: 0 0.25rem 0.5rem 0;
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: var(--transition);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-        }
-
-        .resource-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            background: var(--gradient-primary);
-            color: white;
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: var(--transition);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            margin-top: auto;
-            align-self: flex-start;
-        }
-
-        .resource-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-        }
-
         /* 联系方式 */
         .contact-grid {
             display: grid;
@@ -1427,61 +1348,8 @@
         </div>
     </section>
 
-    <!-- 推荐学习资源 -->
-    <section class="section" id="resources">
-        <div class="container">
-            <div class="section-header fade-in">
-                <h2 class="section-title">推荐学习资源</h2>
-                <p class="section-subtitle">精选优质技术博客与学习平台</p>
-            </div>
-            <div class="research-grid">
-                <div class="resource-card fade-in">
-                    <div class="resource-header" style="background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);">
-                        <h3><i class="fas fa-book"></i> Learning Research</h3>
-                        <p>高效学习与研究方法论</p>
-                    </div>
-                    <div class="resource-content">
-                        <p class="resource-description">
-                            由pengsida开发的学习研究项目，帮助开发者和研究人员更高效地学习、管理和分享知识，
-                            特别是在技术领域的深度学习与研究方法。
-                        </p>
-                        <div class="resource-tags">
-                            <span class="resource-tag" style="background: rgba(255, 107, 107, 0.1); color: #FF6B6B;">学习方法</span>
-                            <span class="resource-tag" style="background: rgba(78, 205, 196, 0.1); color: #4ECDC4;">研究技巧</span>
-                            <span class="resource-tag" style="background: rgba(78, 109, 179, 0.1); color: #4e6db3;">知识管理</span>
-                        </div>
-                        <a href="https://github.com/pengsida/learning_research" target="_blank" rel="noopener" class="resource-link">
-                            <i class="fab fa-github"></i> 访问项目主页
-                        </a>
-                    </div>
-                </div>
-
-                <div class="resource-card fade-in">
-                    <div class="resource-header" style="background: linear-gradient(135deg, #6C5CE7 0%, #A29BFE 100%);">
-                        <h3><i class="fas fa-globe"></i> Best Blogs</h3>
-                        <p>精选技术博客聚合平台</p>
-                    </div>
-                    <div class="resource-content">
-                        <p class="resource-description">
-                            BestBlogs.dev汇集了顶级软件编程、人工智能等领域的文章，
-                            利用大语言模型进行评分、摘要、翻译等处理，提供RSS订阅源和精选推送。
-                        </p>
-                        <div class="resource-tags">
-                            <span class="resource-tag" style="background: rgba(108, 92, 231, 0.1); color: #6C5CE7;">技术博客</span>
-                            <span class="resource-tag" style="background: rgba(162, 155, 254, 0.1); color: #A29BFE;">AI前沿</span>
-                            <span class="resource-tag" style="background: rgba(255, 107, 107, 0.1); color: #FF6B6B;">精选推送</span>
-                        </div>
-                        <a href="https://www.bestblogs.dev/" target="_blank" rel="noopener" class="resource-link">
-                            <i class="fas fa-external-link-alt"></i> 浏览精选博客
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- 联系方式 -->
-    <section class="section alt" id="contact">
+    <section class="section" id="contact">
         <div class="container">
             <div class="section-header fade-in">
                 <h2 class="section-title">联系方式</h2>
