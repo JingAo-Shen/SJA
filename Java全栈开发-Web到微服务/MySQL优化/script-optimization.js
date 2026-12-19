@@ -141,16 +141,29 @@ async function initIndexOptimizationDemo() {
         sqlMsg.remove();
     }
     
-    // 添加演示控制按钮
+    // 绑定演示控制按钮（复用页面已有按钮）
     const controls = container.parentElement.querySelector('.controls');
-    const noIndexBtn = createElement('button', '', '演示无索引查询');
-    const withIndexBtn = createElement('button', '', '演示索引查询');
-    
-    noIndexBtn.addEventListener('click', demonstrateNoIndex);
-    withIndexBtn.addEventListener('click', demonstrateWithIndex);
-    
-    controls.appendChild(noIndexBtn);
-    controls.appendChild(withIndexBtn);
+    const existingBtn = document.getElementById('index-demo-btn');
+    if (existingBtn) {
+        let running = false;
+        existingBtn.addEventListener('click', async () => {
+            if (running) return;
+            running = true;
+            try {
+                await demonstrateNoIndex();
+                await demonstrateWithIndex();
+            } finally {
+                running = false;
+            }
+        });
+    } else {
+        const noIndexBtn = createElement('button', '', '演示无索引查询');
+        const withIndexBtn = createElement('button', '', '演示索引查询');
+        noIndexBtn.addEventListener('click', demonstrateNoIndex);
+        withIndexBtn.addEventListener('click', demonstrateWithIndex);
+        controls.appendChild(noIndexBtn);
+        controls.appendChild(withIndexBtn);
+    }
 }
 
 // SQL优化演示
@@ -284,16 +297,29 @@ WHERE o.total_amount > 1000
         addLog(logContainer, '子查询优化完成', 'success');
     }
     
-    // 添加演示控制按钮
+    // 绑定演示控制按钮（复用页面已有按钮）
     const controls = container.parentElement.querySelector('.controls');
-    const joinBtn = createElement('button', '', '演示JOIN优化');
-    const subqueryBtn = createElement('button', '', '演示子查询优化');
-    
-    joinBtn.addEventListener('click', demonstrateJoinOptimization);
-    subqueryBtn.addEventListener('click', demonstrateSubqueryOptimization);
-    
-    controls.appendChild(joinBtn);
-    controls.appendChild(subqueryBtn);
+    const existingSqlBtn = document.getElementById('sql-demo-btn');
+    if (existingSqlBtn) {
+        let running = false;
+        existingSqlBtn.addEventListener('click', async () => {
+            if (running) return;
+            running = true;
+            try {
+                await demonstrateJoinOptimization();
+                await demonstrateSubqueryOptimization();
+            } finally {
+                running = false;
+            }
+        });
+    } else {
+        const joinBtn = createElement('button', '', '演示JOIN优化');
+        const subqueryBtn = createElement('button', '', '演示子查询优化');
+        joinBtn.addEventListener('click', demonstrateJoinOptimization);
+        subqueryBtn.addEventListener('click', demonstrateSubqueryOptimization);
+        controls.appendChild(joinBtn);
+        controls.appendChild(subqueryBtn);
+    }
 }
 
 // 表结构优化演示
@@ -404,12 +430,14 @@ async function initTableOptimizationDemo() {
         addLog(logContainer, '表结构优化完成', 'success');
     }
     
-    // 添加演示控制按钮
+    // 绑定演示控制按钮（复用页面已有按钮）
     const controls = container.parentElement.querySelector('.controls');
-    const demoBtn = createElement('button', '', '演示表结构优化');
-    
+    let demoBtn = document.getElementById('table-demo-btn');
+    if (!demoBtn) {
+        demoBtn = createElement('button', '', '演示表结构优化');
+        controls.appendChild(demoBtn);
+    }
     demoBtn.addEventListener('click', demonstrateTableOptimization);
-    controls.appendChild(demoBtn);
 }
 
 // 初始化所有优化演示

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Java 全栈开发课程目录 - 申京傲老师</title>
+<meta name="description" content="Java 全栈开发课程目录：汇总 Java 基础、Web 入门、Spring 框架、缓存与分布式、测试与工程实践等 39 个学习模块。">
+<style>
+/* ---------- 设计令牌：浅色（默认） ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --bg-2: #f2f2f7;
+  --bg-grouped: #f2f2f7;
+  --bg-cell: #ffffff;
+  --bg-elevated: #f2f2f7;
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, 0.73);
+  --label-3: rgba(60, 60, 67, 0.3);
+  --label-4: rgba(60, 60, 67, 0.18);
+  --placeholder: rgba(60, 60, 67, 0.76);
+  --separator: rgba(60, 60, 67, 0.29);
+  --fill: rgba(120, 120, 128, 0.2);
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --switch-off: #e9e9eb;
+  --segment-selected: #ffffff;
+  --segment-track: rgba(118, 118, 128, 0.12);
+  --accent: #007aff;
+  --accent-fill: #0071ec;
+  --accent-text: #0062ce;
+  --red: #ff3b30;
+  --green: #34c759;
+  --orange: #ff9500;
+  --gray: #8e8e93;
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --text-large-title: 2.125rem;
+  --text-title-1: 1.75rem;
+  --text-title-2: 1.375rem;
+  --text-title-3: 1.25rem;
+  --text-headline: 1.0625rem;
+  --text-body: 1.0625rem;
+  --text-callout: 1rem;
+  --text-subhead: 0.9375rem;
+  --text-footnote: 0.8125rem;
+  --text-caption-1: 0.75rem;
+  --text-caption-2: 0.6875rem;
+  --dur-fast: 0.15s;
+}
+
+/* ---------- 设计令牌：深色（跟随系统） ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --bg-2: #1c1c1e;
+    --bg-grouped: #000000;
+    --bg-cell: #1c1c1e;
+    --bg-elevated: #1c1c1e;
+    --label: #ffffff;
+    --label-2: rgba(235, 235, 245, 0.6);
+    --label-3: rgba(235, 235, 245, 0.3);
+    --label-4: rgba(235, 235, 245, 0.16);
+    --placeholder: rgba(235, 235, 245, 0.6);
+    --separator: rgba(84, 84, 88, 0.6);
+    --fill: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.24);
+    --switch-off: #39393d;
+    --segment-selected: #636366;
+    --segment-track: rgba(118, 118, 128, 0.24);
+    --accent: #0a84ff;
+    --accent-fill: #0974df;
+    --accent-text: #3f9eff;
+    --red: #ff453a;
+    --green: #30d158;
+    --orange: #ff9f0a;
+    --gray: #8e8e93;
+    --glass-bg: rgba(30, 30, 32, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.12);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; font-size: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--label);
+  background: var(--bg-grouped);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, p { margin: 0; }
+a { color: var(--accent-text); }
+
+.t-large-title { font-size: var(--text-large-title); line-height: 41px; font-weight: 400; letter-spacing: -0.02em; }
+.t-title-1 { font-size: var(--text-title-1); line-height: 34px; font-weight: 400; letter-spacing: -0.02em; }
+.t-title-3 { font-size: var(--text-title-3); line-height: 25px; font-weight: 400; letter-spacing: -0.01em; }
+.t-headline { font-size: var(--text-headline); line-height: 22px; font-weight: 600; }
+.t-body { font-size: var(--text-body); line-height: 1.55; font-weight: 400; }
+.t-subhead { font-size: var(--text-subhead); line-height: 1.55; font-weight: 400; }
+.t-footnote { font-size: var(--text-footnote); line-height: 18px; font-weight: 400; }
+.t-secondary { color: var(--label-2); }
+
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.app { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(env(safe-area-inset-bottom) + var(--space-8)); }
+.screen {
+  padding: env(safe-area-inset-top) clamp(16px, 4vw, 20px) 0;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2) clamp(16px, 4vw, 20px);
+  margin: 0 calc(-1 * clamp(16px, 4vw, 20px)) var(--space-2);
+}
+.toolbar-heading { font: 600 var(--text-headline) / 22px var(--font); }
+.toolbar-count { font-size: var(--text-footnote); color: var(--label-2); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-md);
+  font: 600 var(--text-headline) / 1.2 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out;
+}
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.btn:active { transform: scale(0.97); opacity: 0.85; }
+.btn--tinted { background: var(--fill-2); color: var(--accent-text); }
+.btn--plain { background: none; color: var(--accent-text); font-weight: 400; padding: 0 var(--space-2); }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+.page-head { padding: var(--space-4) var(--space-1) var(--space-4); }
+.page-head p { margin-top: var(--space-1); }
+
+.field-wrap { position: relative; margin-bottom: var(--space-4); }
+.field-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--label-2);
+  pointer-events: none;
+}
+.field {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-4) 0 38px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--fill-2);
+  color: var(--label);
+  font: 400 var(--text-body) / 1.2 var(--font);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field::placeholder { color: var(--placeholder); }
+.field:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+
+.segmented {
+  display: flex;
+  width: 100%;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--segment-track);
+  gap: 2px;
+  margin-bottom: var(--space-5);
+}
+.segmented button {
+  position: relative;
+  flex: 1;
+  min-height: 36px;
+  min-width: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--label);
+  font: 500 var(--text-subhead) / 1 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.segmented button::before { content: ""; position: absolute; inset: -5px -2px; }
+.segmented button[aria-pressed="true"] {
+  background: var(--segment-selected);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+.list-section-header {
+  padding: var(--space-2) var(--space-4) var(--space-2);
+  font-size: var(--text-footnote);
+  font-weight: 600;
+  color: var(--label-2);
+  letter-spacing: 0.01em;
+}
+.category { margin-bottom: var(--space-6); }
+.category[hidden] { display: none; }
+
+.list {
+  background: var(--bg-cell);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 12px var(--space-4);
+  color: var(--label);
+  text-decoration: none;
+  transition: background var(--dur-fast) ease-out;
+}
+.list-row[hidden] { display: none; }
+.list-row:hover { background: var(--fill-2); }
+.list-row + .list-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--space-4);
+  right: 0;
+  height: 0.5px;
+  background: var(--separator);
+}
+.row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.chevron { color: var(--label-3); font-size: 1.2em; flex-shrink: 0; }
+
+.empty { padding: var(--space-8) var(--space-4); text-align: center; }
+
+.page-footer { padding: var(--space-6) 0 var(--space-4); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .toolbar { background: var(--bg-elevated); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root:not([data-theme="dark"]) {
+    --label-2: rgba(60, 60, 67, 0.8);
+    --label-3: rgba(60, 60, 67, 0.7);
+    --separator: rgba(60, 60, 67, 0.7);
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --label-2: rgba(235, 235, 245, 0.8);
+    --label-3: rgba(235, 235, 245, 0.7);
+    --separator: rgba(84, 84, 88, 0.5);
+  }
+}
+@media (max-width: 420px) {
+  .segmented button { font-size: 0.875rem; padding: 0 4px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="screen">
+    <header class="toolbar glass">
+      <a class="btn btn--plain" href="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        主页
+      </a>
+      <span class="toolbar-heading">课程目录</span>
+      <span class="toolbar-count">39 个模块</span>
+    </header>
+
+    <div class="page-head">
+      <h1 class="t-large-title">Java 全栈开发</h1>
+      <p class="t-subhead t-secondary">从 Java 基础到微服务架构，按方向整理的全部学习模块</p>
+    </div>
+
+    <div class="field-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input class="field" id="searchInput" type="search" placeholder="搜索课程，例如：Redis、Spring、Docker" aria-label="搜索课程" autocomplete="off">
+    </div>
+
+    <div class="segmented" role="group" aria-label="按方向筛选" id="categoryGroup">
+      <button type="button" data-cat="all" aria-pressed="true">全部</button>
+      <button type="button" data-cat="basics" aria-pressed="false">入门</button>
+      <button type="button" data-cat="framework" aria-pressed="false">框架</button>
+      <button type="button" data-cat="distributed" aria-pressed="false">分布式</button>
+      <button type="button" data-cat="engineering" aria-pressed="false">工程</button>
+    </div>
+
+    <div id="courseList">
+      <!-- 入门与路线 -->
+      <section class="category" data-cat="basics">
+        <h2 class="list-section-header">入门与路线</h2>
+        <div class="list">
+          <a class="list-row" href="JavaWeb入门路线/index.html" data-search="javaweb 入门路线 http servlet spring 前端 环境 数据 rest 安全 部署">
+            <span class="row-text"><span class="t-headline">JavaWeb 入门路线</span><span class="t-footnote t-secondary">10 个核心章节，覆盖 HTTP、Servlet、Spring 全家桶、数据访问、REST、安全与部署</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="知识图谱/index.html" data-search="知识图谱 图谱 交互式 java 全栈">
+            <span class="row-text"><span class="t-headline">Java 全栈开发知识图谱</span><span class="t-footnote t-secondary">交互式知识图谱，点击节点即可进入对应知识点</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="JavaSE教程/index.html" data-search="javase java 基础 面向对象 集合 多线程 jvm 反射">
+            <span class="row-text"><span class="t-headline">Java SE 学习教程</span><span class="t-footnote t-secondary">Java 基础语法、面向对象、集合、多线程、反射与 JVM 等核心知识</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Java-Web基础/index.html" data-search="java web 基础 http servlet jsp 会话">
+            <span class="row-text"><span class="t-headline">Java Web 基础</span><span class="t-footnote t-secondary">从零开始的 Java Web 开发基础：HTTP、Servlet、JSP 与会话管理</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Git教程/index.html" data-search="git 版本控制 分支 仓库">
+            <span class="row-text"><span class="t-headline">Git 学习教程</span><span class="t-footnote t-secondary">Git 版本控制入门与常用工作流</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Maven教程/index.html" data-search="maven 构建 依赖 项目管理">
+            <span class="row-text"><span class="t-headline">Maven 详细教程</span><span class="t-footnote t-secondary">Maven 项目构建与依赖管理详解</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="MySQL教程/index.html" data-search="mysql 数据库 sql 表 查询">
+            <span class="row-text"><span class="t-headline">MySQL 学习教程</span><span class="t-footnote t-secondary">MySQL 数据库基础与常用 SQL</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Fiddler教程/index.html" data-search="fiddler 抓包 调试 网络 http">
+            <span class="row-text"><span class="t-headline">Fiddler 学习教程</span><span class="t-footnote t-secondary">抓包与接口调试工具 Fiddler 入门</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="HTTPS教程/index.html" data-search="https 协议 加密 tls ssl 证书">
+            <span class="row-text"><span class="t-headline">HTTPS 协议详解</span><span class="t-footnote t-secondary">HTTPS 协议与加密通信原理详解</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 框架与微服务 -->
+      <section class="category" data-cat="framework">
+        <h2 class="list-section-header">框架与微服务</h2>
+        <div class="list">
+          <a class="list-row" href="Spring框架核心/index.html" data-search="spring 核心 ioc aop bean 依赖注入">
+            <span class="row-text"><span class="t-headline">Spring 框架核心</span><span class="t-footnote t-secondary">Spring IoC、AOP、Bean 管理等核心原理</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Spring框架教程/index.html" data-search="spring 框架 教程 mvc web">
+            <span class="row-text"><span class="t-headline">Spring 框架教程</span><span class="t-footnote t-secondary">Spring 框架系统教程，涵盖核心概念与 Web 开发</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="SpringBoot教程/index.html" data-search="spring boot springboot 自动配置 起步依赖">
+            <span class="row-text"><span class="t-headline">Spring Boot 教程</span><span class="t-footnote t-secondary">Spring Boot 快速开发教程：自动配置、起步依赖与实战</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="SpringBootThymeleaf教程/index.html" data-search="spring boot thymeleaf 模板引擎 页面">
+            <span class="row-text"><span class="t-headline">Spring Boot Thymeleaf 教程</span><span class="t-footnote t-secondary">Spring Boot 整合 Thymeleaf 模板引擎开发页面</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="SpringBoot支付宝教程/index.html" data-search="spring boot 支付宝 支付 alipay">
+            <span class="row-text"><span class="t-headline">Spring Boot 整合支付宝支付教程</span><span class="t-footnote t-secondary">Spring Boot 整合支付宝支付的完整流程</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="SpringBoot缓存教程/index.html" data-search="spring boot 缓存 cache">
+            <span class="row-text"><span class="t-headline">Spring Boot 缓存教程</span><span class="t-footnote t-secondary">Spring Boot 中的缓存技术与实践</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="SSM框架开发/index.html" data-search="ssm spring springmvc mybatis 整合">
+            <span class="row-text"><span class="t-headline">SSM 框架开发</span><span class="t-footnote t-secondary">Spring + SpringMVC + MyBatis 整合开发课程</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="MyBatis教程/index.html" data-search="mybatis 持久层 映射 动态sql">
+            <span class="row-text"><span class="t-headline">MyBatis 学习教程</span><span class="t-footnote t-secondary">MyBatis 持久层框架：映射、动态 SQL 与缓存</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="SpringSecurity教程/index.html" data-search="spring security 安全 认证 授权">
+            <span class="row-text"><span class="t-headline">Spring Security 教程</span><span class="t-footnote t-secondary">Spring Security 认证、授权与安全配置</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="SpringCloud微服务开发/index.html" data-search="spring cloud 微服务 网关 注册 负载均衡 熔断">
+            <span class="row-text"><span class="t-headline">Spring Cloud 微服务开发</span><span class="t-footnote t-secondary">Spring Cloud 微服务生态：注册发现、负载均衡、网关与治理</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 缓存与分布式 -->
+      <section class="category" data-cat="distributed">
+        <h2 class="list-section-header">缓存与分布式</h2>
+        <div class="list">
+          <a class="list-row" href="MySQL优化/index.html" data-search="mysql 优化 分库分表 索引 性能 sql">
+            <span class="row-text"><span class="t-headline">MySQL 分库分表与性能优化</span><span class="t-footnote t-secondary">MySQL 分库分表与性能优化，含交互式演示</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="缓存教程/index.html" data-search="缓存 cache web 缓存 策略">
+            <span class="row-text"><span class="t-headline">Web 缓存技术教程</span><span class="t-footnote t-secondary">Web 缓存技术教程：缓存策略与实践</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="多级缓存教程/index.html" data-search="多级缓存 本地缓存 分布式缓存">
+            <span class="row-text"><span class="t-headline">多级缓存教程</span><span class="t-footnote t-secondary">多级缓存架构设计与实现</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Redis缓存与数据库数据不一致/index.html" data-search="redis 缓存 数据库 一致性 不一致">
+            <span class="row-text"><span class="t-headline">Redis 缓存与数据库数据不一致</span><span class="t-footnote t-secondary">Redis 缓存与数据库一致性问题的解决方案</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="分布式缓存/index.html" data-search="分布式缓存 redis 集群 雪崩 穿透 热点 一致性">
+            <span class="row-text"><span class="t-headline">分布式缓存原理与实现</span><span class="t-footnote t-secondary">分布式缓存原理与实现，含架构演示与动态模拟</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="排行榜/index.html" data-search="排行榜 redis zset 排序 设计">
+            <span class="row-text"><span class="t-headline">排行榜设计与实现</span><span class="t-footnote t-secondary">排行榜系统设计与实现，含交互式演示</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="分布式架构/index.html" data-search="分布式 架构 cap 微服务 通信">
+            <span class="row-text"><span class="t-headline">分布式架构原理与实践</span><span class="t-footnote t-secondary">分布式架构原理与实践，含动态演示</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="分布式锁/index.html" data-search="分布式锁 redis zookeeper 数据库 redlock 死锁">
+            <span class="row-text"><span class="t-headline">分布式锁原理与实现</span><span class="t-footnote t-secondary">分布式锁原理、实现方式与动态演示</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="秒杀/index.html" data-search="秒杀 高并发 架构 库存 限流">
+            <span class="row-text"><span class="t-headline">秒杀系统架构设计</span><span class="t-footnote t-secondary">秒杀系统架构设计教学演示</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="用户注册激活教程/index.html" data-search="用户 注册 激活 短信 邮件 验证码">
+            <span class="row-text"><span class="t-headline">用户注册激活教程</span><span class="t-footnote t-secondary">短信 / 邮件用户注册与激活的实现教程</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 测试与工程实践 -->
+      <section class="category" data-cat="engineering">
+        <h2 class="list-section-header">测试与工程实践</h2>
+        <div class="list">
+          <a class="list-row" href="软件测试教程/index.html" data-search="软件测试 测试 用例 单元测试">
+            <span class="row-text"><span class="t-headline">软件测试教程</span><span class="t-footnote t-secondary">软件测试基础、方法与实战</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="JavaWeb测试教程/index.html" data-search="javaweb 测试 junit mock 集成测试">
+            <span class="row-text"><span class="t-headline">Java Web 项目测试教程</span><span class="t-footnote t-secondary">Java Web 项目测试教程</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Web安全教程/index.html" data-search="web 安全 xss csrf sql注入 安全">
+            <span class="row-text"><span class="t-headline">Web 安全教程</span><span class="t-footnote t-secondary">面向后端开发人员的 Web 安全指南</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="WebSocket教程/index.html" data-search="websocket 实时 通信 socket 聊天">
+            <span class="row-text"><span class="t-headline">WebSocket 学习教程</span><span class="t-footnote t-secondary">WebSocket 实时通信协议与实战</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Nginx教程/index.html" data-search="nginx 反向代理 负载均衡 配置">
+            <span class="row-text"><span class="t-headline">Nginx 教程</span><span class="t-footnote t-secondary">Nginx 从入门到精通：配置、反向代理与负载均衡</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Docker教程/index.html" data-search="docker 容器 镜像 部署 compose">
+            <span class="row-text"><span class="t-headline">Docker 教程</span><span class="t-footnote t-secondary">Docker 容器化教程：镜像、容器与部署</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="SonarQube教程/index.html" data-search="sonarqube 代码质量 静态分析">
+            <span class="row-text"><span class="t-headline">SonarQube 教程</span><span class="t-footnote t-secondary">SonarQube 代码质量检测入门</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="Scrum敏捷开发教程/index.html" data-search="scrum 敏捷 开发 sprint 迭代">
+            <span class="row-text"><span class="t-headline">Scrum 敏捷开发教程</span><span class="t-footnote t-secondary">Scrum 敏捷开发流程与实践</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="RabbitMQ教程/index.html" data-search="rabbitmq 消息队列 mq 异步">
+            <span class="row-text"><span class="t-headline">RabbitMQ 教程</span><span class="t-footnote t-secondary">RabbitMQ 消息队列教程</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+          <a class="list-row" href="RESTful教程/index.html" data-search="restful api rest 接口 设计">
+            <span class="row-text"><span class="t-headline">RESTful API 教程</span><span class="t-footnote t-secondary">RESTful API 设计与开发教程</span></span>
+            <span class="chevron" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <p class="empty t-subhead t-secondary" id="emptyState" role="status" hidden>没有找到相关课程，试试其他关键词或分类。</p>
+
+    <footer class="page-footer">
+      <a class="btn btn--tinted" href="../index.html">返回老师主页</a>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var searchInput = document.getElementById('searchInput');
+  var group = document.getElementById('categoryGroup');
+  var categories = Array.prototype.slice.call(document.querySelectorAll('.category'));
+  var emptyState = document.getElementById('emptyState');
+  var currentCat = 'all';
+
+  function applyFilter() {
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var total = 0;
+
+    categories.forEach(function (section) {
+      var catMatch = currentCat === 'all' || section.getAttribute('data-cat') === currentCat;
+      var rows = Array.prototype.slice.call(section.querySelectorAll('.list-row'));
+      var visible = 0;
+
+      rows.forEach(function (row) {
+        var text = ((row.getAttribute('data-search') || '') + ' ' + row.textContent).toLowerCase();
+        var show = catMatch && (!q || text.indexOf(q) !== -1);
+        if (show) {
+          row.hidden = false;
+          visible++;
+        } else {
+          row.hidden = true;
+        }
+      });
+
+      section.hidden = visible === 0;
+      total += visible;
+    });
+
+    emptyState.hidden = total !== 0;
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+
+  group.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    currentCat = btn.getAttribute('data-cat');
+    group.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b === btn));
+    });
+    applyFilter();
+  });
+})();
+</script>
+</body>
+</html>

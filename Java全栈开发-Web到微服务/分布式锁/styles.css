@@ -427,3 +427,21 @@ footer {
 .status-pending {
     background-color: #ffeb3b;
 } 
+/* 演示日志区域 */
+.demo-logs {
+    margin-top: 12px;
+    max-height: 140px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 8px 10px;
+    background-color: #f9f9f9;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.node, .resource, .lock-icon, .message {
+    opacity: 1;
+    transition: all 0.3s ease, opacity 0.3s ease;
+}

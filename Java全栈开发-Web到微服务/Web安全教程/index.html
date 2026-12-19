@@ -994,9 +994,17 @@ public String displayUserProfile(@RequestParam String username) {
                   <li>网站A将请求视为合法用户的操作并执行</li>
                 </ol>
 
-                <div class="diagram-container">
-                  <img src="../images/csrf-attack.png" alt="CSRF攻击流程图" class="diagram">
-                  <p class="diagram-caption">CSRF攻击流程示意图</p>
+                <div class="diagram-container" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px 16px;margin:18px 0;">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:14px;line-height:1.5;">
+                    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;min-width:130px;text-align:center;"><strong>① 用户登录</strong><br><span style="color:#64748b;font-size:12px;">在网站 A 获得 Cookie</span></div>
+                    <span style="color:#94a3b8;font-weight:700;">→</span>
+                    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;min-width:130px;text-align:center;"><strong>② 访问恶意网站 B</strong><br><span style="color:#64748b;font-size:12px;">页面藏有伪造请求</span></div>
+                    <span style="color:#94a3b8;font-weight:700;">→</span>
+                    <div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;min-width:130px;text-align:center;"><strong>③ 浏览器自动带 Cookie</strong><br><span style="color:#64748b;font-size:12px;">向网站 A 发起请求</span></div>
+                    <span style="color:#94a3b8;font-weight:700;">→</span>
+                    <div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 14px;min-width:130px;text-align:center;"><strong>④ 网站 A 误判为本人</strong><br><span style="color:#b91c1c;font-size:12px;">执行非预期操作</span></div>
+                  </div>
+                  <p class="diagram-caption" style="text-align:center;margin-top:12px;">CSRF 攻击流程示意图（防御：CSRF Token、SameSite Cookie、Referer / Origin 校验）</p>
                 </div>
 
                 <h4>漏洞示例</h4>

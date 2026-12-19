@@ -449,3 +449,20 @@ footer {
     color: white;
     margin-top: 40px;
 } 
+/* 演示日志区域 */
+.demo-logs {
+    margin-top: 12px;
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px 12px;
+    background-color: #f9f9f9;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.status-info {
+    background-color: #2196f3;
+}

@@ -293,7 +293,22 @@
             <p>与传统的 HTTP 请求-响应模式不同，WebSocket 一旦建立连接，就允许数据在任何时间点、从任何一方发送到另一方，无需重新建立连接，这使得它特别适合需要低延迟、高频率数据交换的应用场景。</p>
 
             <div class="diagram">
-                <img src="https://via.placeholder.com/800x400.png?text=WebSocket+Protocol+Diagram" alt="WebSocket 协议图解">
+                <svg viewBox="0 0 800 220" role="img" aria-label="WebSocket 协议流程图" style="max-width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+                  <defs><marker id="wsArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker></defs>
+                  <rect x="40" y="70" width="150" height="80" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                  <text x="115" y="105" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">客户端（浏览器）</text>
+                  <text x="115" y="128" text-anchor="middle" font-size="12" fill="#475569">new WebSocket(url)</text>
+                  <rect x="610" y="70" width="150" height="80" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+                  <text x="685" y="105" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">服务端</text>
+                  <text x="685" y="128" text-anchor="middle" font-size="12" fill="#475569">WebSocket Server</text>
+                  <line x1="195" y1="88" x2="600" y2="88" stroke="#64748b" stroke-width="2" marker-end="url(#wsArrow)"/>
+                  <text x="400" y="78" text-anchor="middle" font-size="13" fill="#334155">① HTTP 握手：Connection: Upgrade / Upgrade: websocket</text>
+                  <line x1="600" y1="122" x2="195" y2="122" stroke="#64748b" stroke-width="2" marker-end="url(#wsArrow)"/>
+                  <text x="400" y="142" text-anchor="middle" font-size="13" fill="#334155">② 101 Switching Protocols：连接升级为全双工</text>
+                  <line x1="195" y1="182" x2="600" y2="182" stroke="#0284c7" stroke-width="2" marker-end="url(#wsArrow)"/>
+                  <line x1="600" y1="200" x2="195" y2="200" stroke="#16a34a" stroke-width="2" marker-end="url(#wsArrow)"/>
+                  <text x="400" y="174" text-anchor="middle" font-size="13" fill="#0f172a">③ 建立连接后：客户端 ⇄ 服务端可随时双向发送数据帧</text>
+                </svg>
                 <p><em>WebSocket 协议流程图</em></p>
             </div>
 
@@ -402,7 +417,29 @@
             </div>
 
             <div class="diagram">
-                <img src="https://via.placeholder.com/800x400.png?text=HTTP+vs+WebSocket+Communication+Model" alt="HTTP vs WebSocket 通信模型对比">
+                <svg viewBox="0 0 800 250" role="img" aria-label="HTTP 与 WebSocket 通信模型对比图" style="max-width:100%;height:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+                  <defs><marker id="cmpArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker></defs>
+                  <text x="24" y="32" font-size="15" font-weight="700" fill="#0f172a">HTTP：请求 — 响应（每次通信重新建立请求）</text>
+                  <rect x="30" y="46" width="110" height="42" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                  <text x="85" y="72" text-anchor="middle" font-size="13" fill="#0f172a">客户端</text>
+                  <rect x="660" y="46" width="110" height="42" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                  <text x="715" y="72" text-anchor="middle" font-size="13" fill="#0f172a">服务端</text>
+                  <line x1="145" y1="58" x2="650" y2="58" stroke="#64748b" stroke-width="1.8" marker-end="url(#cmpArrow)"/>
+                  <text x="400" y="53" text-anchor="middle" font-size="12" fill="#475569">请求 1</text>
+                  <line x1="650" y1="77" x2="145" y2="77" stroke="#64748b" stroke-width="1.8" marker-end="url(#cmpArrow)"/>
+                  <text x="400" y="92" text-anchor="middle" font-size="12" fill="#475569">响应 1（连接关闭）</text>
+                  <line x1="145" y1="104" x2="650" y2="104" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#cmpArrow)"/>
+                  <text x="400" y="119" text-anchor="middle" font-size="12" fill="#64748b">请求 2 → 响应 2 → 请求 3 → 响应 3 … 每次都要重新请求</text>
+                  <line x1="24" y1="146" x2="776" y2="146" stroke="#e2e8f0" stroke-width="1.5"/>
+                  <text x="24" y="174" font-size="15" font-weight="700" fill="#0f172a">WebSocket：一次握手，全双工持久连接</text>
+                  <rect x="30" y="188" width="110" height="42" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                  <text x="85" y="214" text-anchor="middle" font-size="13" fill="#0f172a">客户端</text>
+                  <rect x="660" y="188" width="110" height="42" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                  <text x="715" y="214" text-anchor="middle" font-size="13" fill="#0f172a">服务端</text>
+                  <line x1="145" y1="200" x2="650" y2="200" stroke="#0284c7" stroke-width="2" marker-end="url(#cmpArrow)"/>
+                  <line x1="650" y1="218" x2="145" y2="218" stroke="#16a34a" stroke-width="2" marker-end="url(#cmpArrow)"/>
+                  <text x="400" y="200" text-anchor="middle" font-size="12" fill="#0f172a">消息可随时双向推送</text>
+                </svg>
                 <p><em>HTTP 与 WebSocket 通信模型对比图</em></p>
             </div>
 
@@ -1204,7 +1241,7 @@ export function useWebSocket(url) {
   </div>
 </template>
 
-<script setup>
+&lt;script setup&gt;
 import { ref } from 'vue';
 import { useWebSocket } from './useWebSocket';
 
@@ -1216,7 +1253,7 @@ function sendMsg() {
     inputValue.value = '';
   }
 }
-</script></code></pre>
+&lt;/script&gt;</code></pre>
 
             <h3>4.4 选择合适的解决方案</h3>
             <p>选择 WebSocket 实现方案时，考虑以下因素：</p>

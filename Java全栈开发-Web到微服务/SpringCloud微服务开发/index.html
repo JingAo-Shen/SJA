@@ -183,11 +183,20 @@
             h1 { font-size: 2rem; }
             .tutorial-grid { grid-template-columns: 1fr; }
         }
+    
+        .tutorial-card .coming-soon {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: #e5e7eb;
+            color: #6b7280;
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body>
     <a href="../index.html" class="back-button">
-        <i class="fas fa-arrow-left"></i> 返回学期
+        <i class="fas fa-arrow-left"></i> 返回课程目录
     </a>
 
     <header>
@@ -215,28 +224,28 @@
                 <div class="difficulty-badge beginner">入门</div>
                 <h2><i class="fas fa-sitemap"></i> 微服务架构概述</h2>
                 <p>了解微服务架构的基本概念、优势和挑战，学习微服务与单体应用的区别，掌握微服务设计原则。</p>
-                <a href="微服务架构概述/index.html">开始学习</a>
+                <a href="../知识图谱/微服务架构.html">查看知识图谱</a>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge beginner">入门</div>
                 <h2><i class="fas fa-rocket"></i> Spring Boot基础</h2>
                 <p>掌握Spring Boot快速开发，学习自动配置、起步依赖、Actuator监控等核心特性。</p>
-                <a href="SpringBoot基础/index.html">开始学习</a>
+                <a href="../SpringBoot教程/index.html">开始学习</a>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge intermediate">中级</div>
                 <h2><i class="fas fa-search"></i> 服务注册与发现</h2>
                 <p>学习Eureka注册中心的搭建和使用，掌握服务注册、发现、健康检查等核心功能。</p>
-                <a href="服务注册与发现/index.html">开始学习</a>
+                <a href="../知识图谱/服务注册.html">查看知识图谱</a>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge intermediate">中级</div>
                 <h2><i class="fas fa-balance-scale"></i> 负载均衡</h2>
                 <p>学习Ribbon客户端负载均衡，掌握不同负载均衡策略的配置和使用。</p>
-                <a href="负载均衡/index.html">开始学习</a>
+                <a href="../知识图谱/负载均衡.html">查看知识图谱</a>
             </div>
         </div>
 
@@ -249,28 +258,28 @@
                 <div class="difficulty-badge intermediate">中级</div>
                 <h2><i class="fas fa-plug"></i> Feign声明式调用</h2>
                 <p>学习使用Feign简化服务间的HTTP调用，掌握接口定义、参数传递、异常处理等技巧。</p>
-                <a href="Feign声明式调用/index.html">开始学习</a>
+                <span class="coming-soon">整理中</span>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge intermediate">中级</div>
                 <h2><i class="fas fa-shield-alt"></i> Hystrix熔断器</h2>
                 <p>学习断路器模式，实现服务容错、降级处理，保障系统的稳定性和可用性。</p>
-                <a href="Hystrix熔断器/index.html">开始学习</a>
+                <a href="../知识图谱/断路器.html">查看知识图谱</a>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge advanced">高级</div>
                 <h2><i class="fas fa-door-open"></i> Spring Cloud Gateway</h2>
                 <p>掌握API网关的搭建和配置，学习路由规则、过滤器、限流、认证等功能。</p>
-                <a href="SpringCloudGateway/index.html">开始学习</a>
+                <span class="coming-soon">整理中</span>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge advanced">高级</div>
                 <h2><i class="fas fa-cog"></i> Config配置中心</h2>
                 <p>学习集中化配置管理，实现配置的版本控制、动态刷新、环境隔离等功能。</p>
-                <a href="Config配置中心/index.html">开始学习</a>
+                <span class="coming-soon">整理中</span>
             </div>
         </div>
 
@@ -283,28 +292,28 @@
                 <div class="difficulty-badge intermediate">中级</div>
                 <h2><i class="fas fa-search-plus"></i> Sleuth链路追踪</h2>
                 <p>学习分布式链路追踪，实现请求在微服务间的完整追踪，便于问题定位和性能分析。</p>
-                <a href="Sleuth链路追踪/index.html">开始学习</a>
+                <span class="coming-soon">整理中</span>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge intermediate">中级</div>
                 <h2><i class="fas fa-tachometer-alt"></i> Admin服务监控</h2>
                 <p>使用Spring Boot Admin实现服务监控，监控服务状态、性能指标、日志等信息。</p>
-                <a href="Admin服务监控/index.html">开始学习</a>
+                <span class="coming-soon">整理中</span>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge advanced">高级</div>
                 <h2><i class="fas fa-stream"></i> Stream消息驱动</h2>
                 <p>学习Spring Cloud Stream消息驱动开发，实现服务间的异步通信和事件驱动架构。</p>
-                <a href="Stream消息驱动/index.html">开始学习</a>
+                <span class="coming-soon">整理中</span>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge advanced">高级</div>
                 <h2><i class="fas fa-lock"></i> Security安全</h2>
                 <p>学习微服务安全架构，实现OAuth2认证、JWT令牌、API权限控制等安全机制。</p>
-                <a href="Security安全/index.html">开始学习</a>
+                <a href="../SpringSecurity教程/index.html">开始学习</a>
             </div>
         </div>
 
@@ -317,14 +326,14 @@
                 <div class="difficulty-badge advanced">高级</div>
                 <h2><i class="fas fa-shopping-cart"></i> 电商微服务系统</h2>
                 <p>构建完整的电商微服务系统，包括用户服务、商品服务、订单服务、支付服务等。</p>
-                <a href="电商微服务系统/index.html">开始学习</a>
+                <span class="coming-soon">整理中</span>
             </div>
 
             <div class="tutorial-card">
                 <div class="difficulty-badge advanced">高级</div>
                 <h2><i class="fas fa-docker"></i> Docker容器化部署</h2>
                 <p>学习微服务的容器化部署，使用Docker和Docker Compose实现服务的快速部署和扩展。</p>
-                <a href="Docker容器化部署/index.html">开始学习</a>
+                <a href="../Docker教程/index.html">开始学习</a>
             </div>
         </div>
     </div>

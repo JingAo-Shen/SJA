@@ -106,12 +106,14 @@ async function initVerticalShardingDemo() {
         addLog(logContainer, '垂直拆分完成，每个表都包含特定类型的数据', 'success');
     }
     
-    // 添加演示控制按钮
+    // 绑定演示控制按钮（复用页面已有按钮）
     const controls = container.parentElement.querySelector('.controls');
-    const demoBtn = createElement('button', '', '演示垂直拆分');
-    
+    let demoBtn = document.getElementById('vertical-demo-btn');
+    if (!demoBtn) {
+        demoBtn = createElement('button', '', '演示垂直拆分');
+        controls.appendChild(demoBtn);
+    }
     demoBtn.addEventListener('click', demonstrateVerticalSplit);
-    controls.appendChild(demoBtn);
 }
 
 // 水平拆分演示
@@ -196,12 +198,14 @@ async function initHorizontalShardingDemo() {
         addLog(logContainer, '水平拆分完成，按时间维度将数据分散到不同表中', 'success');
     }
     
-    // 添加演示控制按钮
+    // 绑定演示控制按钮（复用页面已有按钮）
     const controls = container.parentElement.querySelector('.controls');
-    const demoBtn = createElement('button', '', '演示水平拆分');
-    
+    let demoBtn = document.getElementById('horizontal-demo-btn');
+    if (!demoBtn) {
+        demoBtn = createElement('button', '', '演示水平拆分');
+        controls.appendChild(demoBtn);
+    }
     demoBtn.addEventListener('click', demonstrateHorizontalSplit);
-    controls.appendChild(demoBtn);
 }
 
 // 分片策略演示
@@ -340,16 +344,18 @@ async function initShardingStrategyDemo() {
         addLog(logContainer, 'Range分片演示完成', 'success');
     }
     
-    // 添加演示控制按钮
+    // 绑定演示控制按钮（复用页面已有按钮）
     const controls = container.parentElement.querySelector('.controls');
-    const hashBtn = createElement('button', '', '演示Hash分片');
-    const rangeBtn = createElement('button', '', '演示Range分片');
-    
+    let hashBtn = document.getElementById('hash-strategy-btn');
+    let rangeBtn = document.getElementById('range-strategy-btn');
+    if (!hashBtn || !rangeBtn) {
+        hashBtn = createElement('button', '', '演示Hash分片');
+        rangeBtn = createElement('button', '', '演示Range分片');
+        controls.appendChild(hashBtn);
+        controls.appendChild(rangeBtn);
+    }
     hashBtn.addEventListener('click', demonstrateHashSharding);
     rangeBtn.addEventListener('click', demonstrateRangeSharding);
-    
-    controls.appendChild(hashBtn);
-    controls.appendChild(rangeBtn);
 }
 
 // 初始化所有分库分表演示
